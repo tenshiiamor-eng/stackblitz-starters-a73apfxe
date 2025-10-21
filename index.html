@@ -1,0 +1,186 @@
+import React from 'react';
+
+// AngelTenshistyles - Branded single-file React component (TailwindCSS required in your project)
+// I started the branding work: brand colours, font notes, logo placeholders, and a Calendly booking CTA.
+// Quick setup notes (add to your index.html / hosting root):
+// 1) Add Google Font in your <head> (example):
+//    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+// 2) Tailwind must be enabled in the project. This component uses Tailwind for layout and small inline styles for brand variables.
+// 3) To enable a custom tailwind color properly, add it to tailwind.config.js. The component uses CSS variables so it will render regardless.
+
+export default function AngelSite() {
+  return (
+    <div className="min-h-screen font-sans text-gray-900" style={{fontFamily: "'Montserrat', sans-serif", backgroundColor: 'var(--bg,#ffffff)'}}>
+      <style>{`
+        :root{
+          --brand: #D63384; /* primary - pink */
+          --accent: #6F42C1; /* secondary - purple */
+          --muted: #6b7280;
+          --bg: #ffffff;
+          --card: #f8fafc;
+        }
+        .btn-brand{ background: linear-gradient(90deg,var(--brand),var(--accent)); }
+        .shadow-soft{ box-shadow: 0 6px 18px rgba(99,102,241,0.08); }
+      `}</style>
+
+      {/* Header */}
+      <header className="bg-white shadow-sm sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20">
+            <div className="flex items-center space-x-4">
+              <div className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold" style={{background: 'linear-gradient(135deg, var(--brand), var(--accent))'}}>AT</div>
+              <div>
+                <a href="#" className="text-xl font-semibold">AngelTenshistyles</a>
+                <div className="text-xs text-gray-500">Personal stylist · London</div>
+              </div>
+            </div>
+
+            <nav className="hidden md:flex items-center space-x-6 text-sm">
+              <a href="#services" className="hover:text-[var(--brand)]">Services</a>
+              <a href="#about" className="hover:text-[var(--brand)]">About</a>
+              <a href="#blog" className="hover:text-[var(--brand)]">Blog</a>
+              <a href="#contact" className="px-4 py-2 rounded-md text-white btn-brand shadow-sm">Contact</a>
+            </nav>
+
+            <div className="md:hidden">
+              <button aria-label="Open menu" className="px-3 py-2 rounded-md border">Menu</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="bg-cover bg-center" style={{backgroundImage: "url('https://images.unsplash.com/photo-1520975698518-6b9cb6958f3c?auto=format&fit=crop&w=1400&q=60')"}}>
+        <div className="backdrop-brightness-90">
+          <div className="max-w-6xl mx-auto px-6 lg:px-8 py-24 md:py-32">
+            <div className="max-w-2xl text-white">
+              <h1 className="text-4xl md:text-5xl font-extrabold leading-tight">Style that fits your life — and your confidence.</h1>
+              <p className="mt-4 text-lg md:text-xl text-white/90">I’m Angel — a London-based personal stylist. I help busy professionals build easy-to-wear wardrobes that feel like them.</p>
+
+              <div className="mt-8 flex gap-4">
+                <a href="#services" className="inline-block bg-white text-[var(--brand)] px-5 py-3 rounded-md font-medium shadow">See Services</a>
+                <a href="https://calendly.com/your-calendly-link" target="_blank" rel="noreferrer" className="inline-block px-5 py-3 rounded-md font-medium border border-white">Book a Consult</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services grid */}
+      <section id="services" className="max-w-6xl mx-auto px-6 lg:px-8 py-16">
+        <h2 className="text-2xl font-semibold">How can I help you?</h2>
+        <p className="mt-2 text-gray-600">Tailored sessions to suit your needs — wardrobe edits, personal shopping, outfit planning and more.</p>
+
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ServiceCard
+            title="Wardrobe Edit"
+            desc="Streamline your closet and rediscover what you love to wear."
+            img="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=60"
+            cta="#"
+          />
+
+          <ServiceCard
+            title="Personal Shopper"
+            desc="Curated shopping trips (in-person or remote) to fill the gaps."
+            img="https://images.unsplash.com/photo-1520975698518-6b9cb6958f3c?auto=format&fit=crop&w=800&q=60"
+            cta="#"
+          />
+
+          <ServiceCard
+            title="Occasion Styling"
+            desc="Tailored outfits for events, interviews, and special moments."
+            img="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=800&q=60"
+            cta="#"
+          />
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="bg-gray-50 py-12">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
+          <h3 className="text-xl font-semibold">Clients say…</h3>
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Testimonial name="Amber" text={`\"Just loved having a wardrobe buddy today — Marie Kondo'ing my life!\"`} />
+            <Testimonial name="Nicky" text={`\"Wore the spotty dress and got so many compliments — felt confident all day.\"`} />
+            <Testimonial name="Nadia" text={`\"I feel so different going back to work — energised and ready.\"`} />
+          </div>
+        </div>
+      </section>
+
+      {/* Blog preview */}
+      <section id="blog" className="max-w-6xl mx-auto px-6 lg:px-8 py-16">
+        <h3 className="text-2xl font-semibold">The latest</h3>
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <BlogCard title="Sustainable Shopping" excerpt="Small swaps that make your wardrobe more thoughtful."/>
+          <BlogCard title="Capsule Wardrobe Basics" excerpt="The 20 pieces you actually need."/>
+          <BlogCard title="Dressing for Confidence" excerpt="Simple rules to feel put-together every day."/>
+        </div>
+      </section>
+
+      {/* Contact / Footer */}
+      <footer id="contact" className="bg-white border-t py-12">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <h4 className="text-lg font-semibold">AngelTenshistyles</h4>
+            <p className="mt-2 text-gray-600">Personal stylist & wardrobe consultant — London, UK</p>
+            <p className="mt-4 text-sm text-gray-500">PO Box 6945 · London</p>
+            <p className="mt-1 text-sm text-gray-500">07769 250087 · info@angeltenshistyles.com</p>
+          </div>
+
+          <div>
+            <h5 className="font-semibold">Quick links</h5>
+            <ul className="mt-3 text-sm text-gray-600 space-y-2">
+              <li><a href="#services">Services</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#blog">Blog</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="font-semibold">Stay in the loop</h5>
+            <p className="mt-2 text-sm text-gray-600">Sign up to receive fashion tips and new blog posts.</p>
+            <form className="mt-4 flex gap-2" action="https://formspree.io/f/your-form-id" method="POST">
+              <input name="email" className="flex-1 border rounded-md px-3 py-2" placeholder="Your email" />
+              <button className="px-4 py-2 rounded-md text-white btn-brand">Subscribe</button>
+            </form>
+          </div>
+        </div>
+
+        <div className="mt-8 text-center text-sm text-gray-500">© {new Date().getFullYear()} AngelTenshistyles · All rights reserved</div>
+      </footer>
+    </div>
+  );
+}
+
+function ServiceCard({ title, desc, img, cta }){
+  return (
+    <article className="bg-white rounded-lg shadow-soft overflow-hidden hover:shadow-md transition">
+      <div className="h-40 bg-cover bg-center" style={{backgroundImage:`url(${img})`}} />
+      <div className="p-4">
+        <h4 className="font-semibold">{title}</h4>
+        <p className="mt-2 text-sm text-gray-600">{desc}</p>
+        <a href={cta} className="mt-4 inline-block text-[var(--brand)] text-sm">Learn more →</a>
+      </div>
+    </article>
+  );
+}
+
+function Testimonial({ name, text }){
+  return (
+    <blockquote className="bg-white p-4 rounded-lg border">
+      <p className="text-sm text-gray-700">{text}</p>
+      <footer className="mt-3 text-xs text-gray-500">— {name}</footer>
+    </blockquote>
+  );
+}
+
+function BlogCard({ title, excerpt }){
+  return (
+    <article className="bg-white rounded-lg shadow-sm p-4">
+      <h5 className="font-semibold">{title}</h5>
+      <p className="mt-2 text-sm text-gray-600">{excerpt}</p>
+      <a className="mt-4 inline-block text-[var(--brand)] text-sm">Read more →</a>
+    </article>
+  );
+}
